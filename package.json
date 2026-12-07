@@ -1,0 +1,53 @@
+{
+  "name": "living-codex",
+  "version": "0.1.0",
+  "description": "An experimental, framework-independent domain model for portable digital memory and world model interoperability.",
+  "author": "v1b3x0r",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/v1b3x0r/living-codex.git"
+  },
+  "homepage": "https://github.com/v1b3x0r/living-codex#readme",
+  "bugs": {
+    "url": "https://github.com/v1b3x0r/living-codex/issues"
+  },
+  "keywords": [
+    "living-codex",
+    "living-memory",
+    "digital-memory",
+    "digital-preservation",
+    "memory-portability",
+    "world-model",
+    "ontology",
+    "domain-model",
+    "interoperability",
+    "knowledge-representation",
+    "context-preservation",
+    "identity-preservation",
+    "offline-first",
+    "local-first",
+    "serialization",
+    "contract-first",
+    "framework-independent",
+    "reference-implementation",
+    "research-prototype",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "directories": {
+    "example": "example"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "example:resort": "tsx example/pool-villa-resort-owner.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

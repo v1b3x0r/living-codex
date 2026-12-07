@@ -1,0 +1,1 @@
+import { Capsule } from "../capsule";
