@@ -1,7 +1,7 @@
 {
   "name": "living-codex",
   "version": "0.1.0",
-  "description": "An experimental, framework-independent domain model for portable digital memory and world model interoperability.",
+  "description": "A collection of executable ontologies, system contracts, reference implementations, and verification scenarios.",
   "author": "v1b3x0r",
   "license": "MIT",
   "type": "module",
@@ -44,8 +44,8 @@
   },
   "scripts": {
     "check": "tsc --noEmit",
-    "example:resort": "tsx example/pool-villa-resort-owner.ts",
-    "example:restaurant": "tsx example/run-restaurant.ts"
+    "example:resort": "tsx ontology/living-memory/example/pool-villa-resort-owner.ts",
+    "example:restaurant": "tsx ontology/living-memory/example/run-restaurant.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.15",

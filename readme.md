@@ -1,177 +1,136 @@
 # Living Codex
 
-An experimental, framework-independent domain model for portable digital memory and world model interoperability.
+A collection of executable ontologies, system contracts, reference implementations, and verification scenarios.
 
-Living Codex explores how identities, relationships, contextual roles, and memories can be preserved independently of the software that creates, manages, or consumes them.
+Living Codex is an open repository for exploring, formalizing, and preserving the understanding of systems.
 
-**Can a digital world outlive the software that originally created it?**
+Rather than documenting systems exclusively through prose or diagrams, Living Codex expresses system knowledge through human-readable specifications, executable contracts, and working reference implementations.
 
-## Research Objective
+The repository is not a single application, framework, or runtime.
 
-The primary objective is to explore world model portability across independent software implementations, programming languages, devices, and runtime environments.
+## Purpose
 
-Rather than starting with a database, application framework, or AI model, Living Codex begins by defining the minimum structure and behavior necessary to represent a world.
+Living Codex explores how system knowledge can remain understandable, verifiable, and reusable independently of the products and technologies that implement it.
 
-The long-term experiment is to enable independent applications to exchange, reconstruct, and modify the same world without losing its original identity or context.
+A software implementation may change, but the underlying understanding of its domain should remain accessible.
 
-## World Model
+Each ontology is intended to serve as a reference for both human developers and AI-assisted development.
 
-A capsule represents a contextual world containing entities, memories, a purpose, and potentially other capsules.
+## Knowledge Structure
+
+Each ontology may contain five complementary layers of knowledge.
 
 ```mermaid
 flowchart TD
-    subgraph R["Capsule: Pool Villa Resort"]
-        direction TB
-        RE["Entities: John, Mary"]
-        RP["Purpose: Resort management"]
+    P["Problem Domain"]
+    O["Ontology"]
+    C["System Contracts"]
+    I["Reference Implementation"]
+    V["Verification Scenarios"]
 
-        subgraph B1["Capsule: Building 1"]
-            B1P["Guest accommodation"]
-        end
-
-        subgraph B2["Capsule: Building 2"]
-            B2P["Guest accommodation"]
-        end
-
-        subgraph C["Capsule: Canteen"]
-            CP["Breakfast and dining operations"]
-            CE["John: Manager"]
-            CM["Memories"]
-            CM --- M1["John inspected the kitchen."]
-            CM --- M2["Breakfast starts at 07:00."]
-        end
-    end
+    P --> O
+    O --> C
+    C --> I
+    I --> V
+    V -.->|Refine understanding| O
 ```
 
-Each nested capsule follows the same domain model as its parent. A capsule is not limited to a particular organizational level or application-specific object type.
+| Layer                    | Purpose                                                                   |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Problem Domain           | Describes the original problem and its context.                           |
+| Ontology                 | Defines concepts, identities, relationships, and boundaries.              |
+| System Contracts         | Defines expected capabilities and behavior.                               |
+| Reference Implementation | Provides an executable interpretation of the contracts.                   |
+| Verification Scenarios   | Evaluates whether the implementation satisfies the intended requirements. |
 
-This recursive structure allows a world to contain other contextual worlds.
+These layers may coexist within the same source file when doing so improves readability and understanding.
 
-### Core Concepts
+## Ontology Catalog
 
-| Concept      | Description                                                                               |
-| ------------ | ----------------------------------------------------------------------------------------- |
-| Capsule      | An identifiable container representing a contextual world.                                |
-| Entity       | A participant within a capsule.                                                           |
-| Role         | The contextual role of an entity within a capsule.                                        |
-| Memory       | A recorded piece of information, optionally associated with entities.                     |
-| Relationship | A hierarchical connection between capsules.                                               |
-| Contract     | The public capabilities and expected interface of a component.                            |
-| Snapshot     | A representation of a capsule and its descendants.                                        |
-| Backup       | A versioned package containing a capsule snapshot.                                        |
-| Engine       | A component responsible for capsule lifecycle, discovery, relationships, and restoration. |
+| Ontology                                            | Domain                                                                              | Status       |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------ |
+| [Living Memory](./ontology/living-memory/README.md) | Portable digital memory, contextual identity, nested world models, and preservation | Experimental |
 
-## Identity and Context
+Additional ontologies may be introduced as independent domains of study.
 
-An entity may participate in multiple capsules under different roles while retaining the same identifier.
+## Repository Structure
+
+    living-codex/
+    ├── README.md
+    ├── LICENSE
+    ├── package.json
+    ├── tsconfig.json
+    └── ontology/
+        └── living-memory/
+            ├── README.md
+            ├── index.ts
+            ├── capsule.ts
+            ├── engine.ts
+            └── example/
+                ├── pool-villa-resort-owner.ts
+                ├── multi-branch-restaurant-owner.ts
+                └── run-restaurant.ts
+
+Each ontology maintains its own documentation, public contracts, reference implementation, and examples.
+
+Ontologies are not required to share a runtime, programming language, or dependency graph.
+
+## From Knowledge to Applications
+
+Living Codex separates the understanding of a system from the applications that implement it.
 
 ```mermaid
 flowchart LR
-    J["Entity ID: john"]
+    subgraph Codex["Living Codex"]
+        P["Problem Specification"]
+        C["System Contracts"]
+        R["Reference Implementation"]
+        V["Verification Scenarios"]
 
-    subgraph R["Pool Villa Resort"]
-        JR["John: Owner"]
+        P --> C
+        C --> R
+        R --> V
     end
 
-    subgraph C["Canteen"]
-        JC["John: Manager"]
-    end
+    C --> A["Desktop Application"]
+    C --> B["CLI Application"]
+    C --> D["Alternative Implementation"]
 
-    J -.-> JR
-    J -.-> JC
+    V -.-> A
+    V -.-> B
+    V -.-> D
 ```
 
-Identity and contextual role are distinct concepts.
+External applications may use an ontology as a reference without adopting its original implementation.
 
-John's role within the canteen can change without requiring his identifier or his role within the resort to change.
-
-The current implementation supports shared identifiers across capsule contexts. Global identity resolution across independent worlds remains an open research question.
+The objective is to preserve domain semantics rather than enforce a particular programming language or software architecture.
 
 ## Design Principles
 
-- **Offline-first** — Core operations require no network connection.
-- **Framework-independent** — The domain model is independent of application frameworks and user interfaces.
-- **Contract-first** — Public capabilities are explicitly defined before implementation.
-- **Identity preservation** — Restoration preserves existing identifiers rather than generating new ones.
-- **Context preservation** — Entities, roles, memories, and relationships are preserved within their respective capsules.
-- **Implementation independence** — The portable representation is intended to remain independent of its implementation.
-- **Minimal dependencies** — The current domain core requires no external runtime libraries.
+- **Problem-first** — Preserve the original problem before introducing abstractions.
+- **Explicit semantics** — Make concepts, relationships, and behavioral expectations understandable.
+- **Executable knowledge** — Provide working examples wherever practical.
+- **Verifiable behavior** — Use observable results and assertions to evaluate understanding.
+- **Implementation independence** — Avoid treating one implementation as the only valid interpretation.
+- **Independent domains** — Allow each ontology to evolve according to its own requirements.
+- **Progressive formalization** — Introduce additional constraints when supported by a concrete problem.
 
-## Implementation Architecture
+## Reading an Ontology
 
-The initial reference implementation is written in TypeScript using native language features.
+A suggested reading order:
 
-```mermaid
-flowchart TD
-    EX["Example / UI / CLI"]
-    EC["EngineContract"]
-    E["CapsuleEngine"]
-    MAP["Private Capsule Map"]
-    CC["CapsuleContract"]
-    C["Capsule"]
-    D["Private Domain State"]
-    B["CapsuleBackup"]
+1. Read the problem specification.
+2. Examine the domain concepts and relationships.
+3. Read the public contracts.
+4. Explore the reference implementation.
+5. Execute the examples.
+6. Review the verification results and unresolved questions.
 
-    EX --> EC
-    EC --> E
-    E --> MAP
-    MAP --> C
-    EX --> CC
-    CC --> C
-    C --> D
-    E -->|Backup| B
-    B -->|Restore| E
-```
-
-Public contracts define the capabilities available to consumers. Concrete implementations manage their internal state.
-
-The engine manages capsule discovery, lifecycle, hierarchical relationships, backup, and restoration.
-
-Each capsule manages its own domain state through explicitly defined operations.
-
-Examples currently act as consumers of these contracts. Desktop UI and CLI consumers are planned.
-
-## Preservation Lifecycle
-
-A world can be represented as a snapshot independently of its live runtime instance.
-
-```mermaid
-sequenceDiagram
-    participant A as Engine A
-    participant B as Capsule Backup
-    participant C as Engine B
-
-    A->>A: Create nested capsules
-    A->>A: Add entities and memories
-    A->>A: Update purpose and roles
-    A->>B: createBackup()
-    B->>C: restoreBackup()
-    C->>C: Reconstruct world model
-
-    Note over A,C: Preserve identifiers, relationships,<br/>roles, content and timestamps
-```
-
-The initial reference scenario demonstrates restoration into a separate engine instance without regenerating the displayed capsule identifiers or memory timestamps.
-
-The preservation of domain semantics across independent software implementations is the next stage of the experiment.
-
-## Project Structure
-
-    living-codex/
-    ├── capsule.ts
-    ├── engine.ts
-    ├── example/
-    │   ├── pool-villa-resort-owner.ts
-    │   └── multi-branch-restaurant-owner.ts
-    ├── package.json
-    ├── tsconfig.json
-    └── README.md
-
-- `capsule.ts` — Domain types, capsule contract, and reference implementation.
-- `engine.ts` — Engine contract, lifecycle management, backup, and restoration.
-- `example/` — Reference scenarios used to evaluate the domain model.
+The examples are intended to be readable as educational material, not merely as automated tests.
 
 ## Getting Started
+
+The initial ontology uses TypeScript.
 
 Requirements:
 
@@ -184,151 +143,42 @@ Install development dependencies:
 npm install
 ```
 
-Validate the TypeScript contracts and implementation:
+Check the current TypeScript implementations:
 
 ```sh
 npm run check
 ```
 
-Run the resort example:
+Run the Living Memory reference scenarios:
 
 ```sh
 npm run example:resort
+npm run example:restaurant
 ```
 
-## Basic Usage
+Individual ontologies may introduce their own execution environments and requirements in the future.
 
-```ts
-import { CapsuleEngine } from "./engine";
+## Scope
 
-const engine = new CapsuleEngine();
+Living Codex is a knowledge repository, not a production application.
 
-const result = await engine.createCapsule({
-  title: "Canteen",
-  purpose: "Food and beverage operations",
-});
+It does not prescribe:
 
-if (!result.ok) {
-  throw new Error(result.why);
-}
+- A universal ontology for every system.
+- A single programming language.
+- A mandatory application framework.
+- A shared execution engine.
+- A particular deployment environment.
 
-const capsule = result.value;
-
-const entity = await capsule.addEntity({
-  id: "john",
-  name: "John the Farmer",
-  role: "Manager",
-});
-
-if (!entity.ok) {
-  throw new Error(entity.why);
-}
-
-const memory = await capsule.addMemory({
-  content: "John inspected the kitchen.",
-  entities: ["john"],
-});
-
-if (!memory.ok) {
-  throw new Error(memory.why);
-}
-
-const backup = await engine.createBackup(capsule.id);
-
-if (!backup.ok) {
-  throw new Error(backup.why);
-}
-
-const anotherEngine = new CapsuleEngine();
-
-const restored = await anotherEngine.restoreBackup(backup.value);
-
-if (!restored.ok) {
-  throw new Error(restored.why);
-}
-```
-
-## Reference Scenario
-
-The resort example evaluates the following operations:
-
-- Creating a root capsule and nested capsules.
-- Discovering root and child capsules.
-- Representing an entity in multiple contexts.
-- Updating capsule purpose and contextual roles.
-- Recording memories with and without entity references.
-- Creating a backup of a nested world.
-- Restoring that world into another engine instance.
-
-The observed output preserves the displayed capsule identifiers, parent relationships, updated purpose, contextual role, memory identifiers, timestamps, and recorded content after restoration.
-
-## Current Status
-
-Early research prototype — v0.1.0.
-
-The initial TypeScript implementation passed strict type checking and executed the resort reference scenario on December 7, 2026.
-
-| Capability                                  | Status       |
-| ------------------------------------------- | ------------ |
-| Strict TypeScript type checking             | Passed       |
-| Capsule lifecycle                           | Demonstrated |
-| Nested capsule relationships                | Demonstrated |
-| Contextual entity roles                     | Demonstrated |
-| Memory recording                            | Demonstrated |
-| In-memory backup and restoration            | Demonstrated |
-| Automated round-trip integrity verification | Planned      |
-| Portable file format                        | Planned      |
-| Cross-language interoperability             | Planned      |
-
-The current results demonstrate restoration between instances of the same reference implementation. They do not yet establish interoperability between independent implementations.
-
-## Research Roadmap
-
-- [x] Define minimum domain types
-- [x] Define capsule and engine contracts
-- [x] Implement an in-memory reference engine
-- [x] Pass strict TypeScript type checking
-- [x] Execute the resort reference scenario
-- [x] Demonstrate in-memory backup and restoration
-- [ ] Implement the multi-branch restaurant scenario
-- [ ] Add automated round-trip integrity tests
-- [ ] Define a versioned portable file format
-- [ ] Validate external backup packages
-- [ ] Build an offline desktop reference application
-- [ ] Build an independent C++ reference implementation
-- [ ] Demonstrate bidirectional cross-language portability
-- [ ] Document migration and compatibility guarantees
-
-## Non-Goals
-
-The initial prototype does not attempt to implement:
-
-- AI agents or autonomous cognition
-- Embedding-based retrieval
-- Distributed execution
-- Cloud infrastructure
-- Database integration
-- A complete digital preservation standard
-
-These concerns are intentionally separated from the initial portability experiment.
-
-## Open Questions
-
-- How should entity identity be resolved across independent worlds?
-- How should portable packages evolve across schema versions?
-- Which semantic guarantees must independent implementations preserve?
-- How should historical context survive changes to entities and relationships?
-- How should portable worlds be validated before restoration?
-
-These questions remain open for experimentation and discussion.
+Reference implementations exist to explore and verify domain understanding.
 
 ## Contributing
 
-Living Codex is an open experiment.
+Contributions may include problem specifications, domain models, contracts, reference implementations, verification scenarios, and alternative interpretations.
 
-Contributions, alternative implementations, reference scenarios, and discussions about domain semantics and interoperability are welcome.
+A contribution should make its assumptions, intended behavior, and unresolved questions explicit.
 
-TypeScript is the initial reference implementation, not a requirement for future implementations.
+Prefer preserving the reasoning behind a system over introducing unnecessary implementation complexity.
 
 ## License
 
