@@ -56,6 +56,18 @@ export interface CapsuleSnapshot {
   children: CapsuleSnapshot[];
 }
 
+/**
+ * Public contract for interacting with a capsule.
+ *
+ * Read operations expose the currently available state.
+ * Mutation operations are asynchronous by contract,
+ * allowing implementations to support future storage,
+ * native bridges, or remote I/O without changing
+ * the consumer-facing interface.
+ *
+ * The reference implementation operates entirely
+ * in memory.
+ */
 export interface CapsuleContract {
   readonly id: string;
 
